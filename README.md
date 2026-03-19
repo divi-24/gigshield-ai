@@ -57,7 +57,7 @@ GigShield AI is an insurance platform that:
 ### Persona 1: Raj Kumar (Delhi Delivery Driver)
 
 **Profile:**
-- Works for Zomato
+- Works for Zepto
 - Daily income: ₹1,200
 - Zone: Andheri East, Mumbai
 - Working hours: 6am-11pm
@@ -86,7 +86,7 @@ WITH GigShield:
 ### Persona 2: Priya Singh (Bangalore Delivery Worker)
 
 **Profile:**
-- Works for Swiggy
+- Works for Blinkit
 - Daily income: ₹900
 - Zone: Koramangala
 - Working hours: 5am-10pm
@@ -150,7 +150,7 @@ Step 1: Worker Opens App
 Step 2: Fill Registration Form
    • Name, phone, email
    • City & working zone
-   • Delivery platform (Zomato/Swiggy/Amazon/Zepto)
+   • Delivery platform (Zomato/Swiggy/Blinkit/Zepto)
    • Average daily income
    ↓
 Step 3: AI Calculates Risk Score
@@ -183,6 +183,7 @@ Every 5 minutes:
 ├─ Weather API checks rainfall
 ├─ AQI API checks pollution
 ├─ Traffic API checks congestion
+├─ Google Maps API checks traffic conditions
 └─ News API checks curfews/strikes
 
 If condition triggers:
@@ -361,6 +362,113 @@ Fraud attempts blocked before payout
 
 ---
 
+## 🔐 Adversarial Defense & Anti-Spoofing Strategy
+
+### 🚨 The Problem
+
+Recent simulations revealed a critical vulnerability: coordinated groups of delivery workers can exploit **GPS spoofing** to fake their location inside high-risk zones (e.g., heavy rainfall areas) and trigger false payouts at scale. Relying solely on GPS-based validation is insufficient and can lead to mass fraud and liquidity drain.
+
+### 🧠 Our Solution: Multi-Signal AI Fraud Defense System
+
+GigShield AI introduces a **multi-layered adversarial defense architecture** that goes beyond GPS verification by analyzing behavioral, environmental, and network-level signals. Instead of trusting a single data point, the system validates real-world consistency using multiple independent signals.
+
+---
+
+### 🔍 Multi-Signal Verification Engine
+
+| Signal | Data Source | Fraud Indicator |
+|--------|------------|-----------------|
+| **📍 Movement Pattern Analysis** | Speed consistency, route continuity, distance covered | Static location or teleport-like jumps |
+| **📱 Device Sensor Validation** | Accelerometer & gyroscope data | Device remains static during claimed activity |
+| **🌐 Network & IP Cross-Verification** | GPS location vs IP-based location vs mobile tower triangulation | Mismatched geo-locations (e.g., GPS = Delhi, IP = Noida) |
+| **🌧 Environmental Consistency** | Real-time weather APIs, nearby worker data | Isolated claim not matching surrounding conditions |
+| **👥 Group Behavior Analysis** | Clustering of simultaneous claims, movement inactivity patterns | Coordinated fraud rings with similar behavior |
+
+---
+
+### 🤖 AI/ML Models for Fraud Detection
+
+**Behavior Classification Model** — *Random Forest / XGBoost*
+- Classifies workers as `REAL` vs `SUSPICIOUS`
+- Features: speed, movement variance, delivery activity, session duration
+
+**Anomaly Detection Model** — *Isolation Forest*
+- Detects unusual claim patterns: repeated claims, abnormal inactivity, inconsistent behavior
+
+**Graph-Based Fraud Detection** — *Advanced*
+- Builds a worker interaction graph (nodes = workers, edges = behavioral similarity)
+- Detects coordinated fraud clusters and syndicate-level attacks
+
+---
+
+### ⚖️ UX Balance Strategy (Fairness for Workers)
+
+Honest workers are never penalized. The system uses a **tiered response model**:
+
+| Risk Level | Action | Worker Communication |
+|------------|--------|---------------------|
+| 🟢 **Low** | Instant payout | Standard confirmation |
+| 🟡 **Medium** | Delayed payout + additional verification | *"We are verifying your claim due to unusual activity. Your payout will be processed shortly."* |
+| 🔴 **High** | Claim flagged for review + AI re-validation | Manual review notification |
+
+---
+
+### ⭐ Dynamic Trust Score System
+
+Each worker is assigned a **Trust Score (0–100)** based on:
+- Historical behavior & claim consistency
+- Fraud signal frequency
+- Verification pass rate
+
+| Trust Level | Score Range | Effect |
+|-------------|------------|--------|
+| High Trust | 80–100 | Faster payouts, reduced checks |
+| Normal Trust | 50–79 | Standard verification |
+| Low Trust | 0–49 | Stricter validation, manual review |
+
+---
+
+### 🏗 Fraud Defense Architecture
+
+```
+┌──────────────────────────────────┐
+│     Fraud Intelligence Layer     │
+│  (Weather, GPS, IP, Sensors)     │
+└──────────────┬───────────────────┘
+               ▼
+┌──────────────────────────────────┐
+│  Multi-Signal Verification Engine│
+│  (5 independent signal checks)   │
+└──────────────┬───────────────────┘
+               ▼
+┌──────────────────────────────────┐
+│   Behavior Model + Anomaly       │
+│   Detection + Graph Analysis     │
+└──────────────┬───────────────────┘
+               ▼
+┌──────────────────────────────────┐
+│       Trust Score Engine         │
+│       (Dynamic 0-100 score)      │
+└──────────────┬───────────────────┘
+               ▼
+┌──────────────────────────────────┐
+│     Claim Decision System        │
+│  (Approve / Delay / Flag)        │
+└──────────────────────────────────┘
+```
+
+### 🚀 Impact
+
+- **Prevents** large-scale payout exploitation via GPS spoofing
+- **Ensures** platform sustainability and liquidity protection
+- **Protects** genuine gig workers from being penalized
+- **Builds trust** in the parametric insurance ecosystem through multi-signal behavioral intelligence
+
+---
+GigShield AI — Protecting gig workers from disruptions, one payout at a time.
+
+---
+
 ## 🚀 Advanced Features (6 Innovations)
 
 These features make GigShield stand out from typical hackathon projects.
@@ -467,26 +575,33 @@ TIER 3: REVIEW (Suspicious activity)
 
 ---
 
-### 5. 🛰️ Satellite Flood Detection (NASA)
+### 5. 🌍 Disaster Prediction Heatmap (Risk Intelligence Map)
 
-**What:** Verify floods using actual satellite imagery from NASA FIRMS and Google Earth Engine.
+**What:** A real-time AI-powered risk heatmap that predicts disruption hotspots across a city using weather forecasts, historical disaster data, and traffic patterns.
 
-**Advantage:**
+**Example Conversations:**
 ```
-TRADITIONAL: Rainfall > 60mm → assume flood → payout
-PROBLEM: Rain doesn't always mean flood (good drainage, altitude, etc.)
+Mumbai Risk Heatmap (Tomorrow)
 
-GIGSHIELD: Rainfall > 60mm + Satellite confirms water → payout
-ADVANTAGE: 100% accurate (satellite never lies)
+LOW RISK      🟢
+MEDIUM RISK   🟡
+HIGH RISK     🔴
+EXTREME RISK  🟣
+
+Zones:
+
+Andheri East      🔴 Heavy rainfall forecast
+Bandra West       🟡 Moderate traffic disruption
+Lower Parel       🟣 Flood risk detected
+Powai             🟢 Normal conditions
 ```
 
 **Why it wins:**
-- Real satellite data (space tech impresses judges)
-- More accurate than API-only
-- Free data from NASA
-- Futuristic technology
+- Workers can avoid dangerous routes
+- Insurance pricing becomes more accurate
+- Fraud detection improves (verify real disruptions)
 
-**Tech:** NASA FIRMS API + Google Earth Engine (free)
+**Tech:** Leaflet.js for interactive risk map openheatmaps
 
 ---
 
@@ -967,110 +1082,6 @@ gigshield-ai/
     ├── aqi.csv
     └── disasters.csv
 ```
-
----
-
-## 🔐 Adversarial Defense & Anti-Spoofing Strategy
-
-### 🚨 The Problem
-
-Recent simulations revealed a critical vulnerability: coordinated groups of delivery workers can exploit **GPS spoofing** to fake their location inside high-risk zones (e.g., heavy rainfall areas) and trigger false payouts at scale. Relying solely on GPS-based validation is insufficient and can lead to mass fraud and liquidity drain.
-
-### 🧠 Our Solution: Multi-Signal AI Fraud Defense System
-
-GigShield AI introduces a **multi-layered adversarial defense architecture** that goes beyond GPS verification by analyzing behavioral, environmental, and network-level signals. Instead of trusting a single data point, the system validates real-world consistency using multiple independent signals.
-
----
-
-### 🔍 Multi-Signal Verification Engine
-
-| Signal | Data Source | Fraud Indicator |
-|--------|------------|-----------------|
-| **📍 Movement Pattern Analysis** | Speed consistency, route continuity, distance covered | Static location or teleport-like jumps |
-| **📱 Device Sensor Validation** | Accelerometer & gyroscope data | Device remains static during claimed activity |
-| **🌐 Network & IP Cross-Verification** | GPS location vs IP-based location vs mobile tower triangulation | Mismatched geo-locations (e.g., GPS = Delhi, IP = Noida) |
-| **🌧 Environmental Consistency** | Real-time weather APIs, nearby worker data | Isolated claim not matching surrounding conditions |
-| **👥 Group Behavior Analysis** | Clustering of simultaneous claims, movement inactivity patterns | Coordinated fraud rings with similar behavior |
-
----
-
-### 🤖 AI/ML Models for Fraud Detection
-
-**Behavior Classification Model** — *Random Forest / XGBoost*
-- Classifies workers as `REAL` vs `SUSPICIOUS`
-- Features: speed, movement variance, delivery activity, session duration
-
-**Anomaly Detection Model** — *Isolation Forest*
-- Detects unusual claim patterns: repeated claims, abnormal inactivity, inconsistent behavior
-
-**Graph-Based Fraud Detection** — *Advanced*
-- Builds a worker interaction graph (nodes = workers, edges = behavioral similarity)
-- Detects coordinated fraud clusters and syndicate-level attacks
-
----
-
-### ⚖️ UX Balance Strategy (Fairness for Workers)
-
-Honest workers are never penalized. The system uses a **tiered response model**:
-
-| Risk Level | Action | Worker Communication |
-|------------|--------|---------------------|
-| 🟢 **Low** | Instant payout | Standard confirmation |
-| 🟡 **Medium** | Delayed payout + additional verification | *"We are verifying your claim due to unusual activity. Your payout will be processed shortly."* |
-| 🔴 **High** | Claim flagged for review + AI re-validation | Manual review notification |
-
----
-
-### ⭐ Dynamic Trust Score System
-
-Each worker is assigned a **Trust Score (0–100)** based on:
-- Historical behavior & claim consistency
-- Fraud signal frequency
-- Verification pass rate
-
-| Trust Level | Score Range | Effect |
-|-------------|------------|--------|
-| High Trust | 80–100 | Faster payouts, reduced checks |
-| Normal Trust | 50–79 | Standard verification |
-| Low Trust | 0–49 | Stricter validation, manual review |
-
----
-
-### 🏗 Fraud Defense Architecture
-
-```
-┌──────────────────────────────────┐
-│     Fraud Intelligence Layer     │
-│  (Weather, GPS, IP, Sensors)     │
-└──────────────┬───────────────────┘
-               ▼
-┌──────────────────────────────────┐
-│  Multi-Signal Verification Engine│
-│  (5 independent signal checks)   │
-└──────────────┬───────────────────┘
-               ▼
-┌──────────────────────────────────┐
-│   Behavior Model + Anomaly       │
-│   Detection + Graph Analysis     │
-└──────────────┬───────────────────┘
-               ▼
-┌──────────────────────────────────┐
-│       Trust Score Engine         │
-│       (Dynamic 0-100 score)      │
-└──────────────┬───────────────────┘
-               ▼
-┌──────────────────────────────────┐
-│     Claim Decision System        │
-│  (Approve / Delay / Flag)        │
-└──────────────────────────────────┘
-```
-
-### 🚀 Impact
-
-- **Prevents** large-scale payout exploitation via GPS spoofing
-- **Ensures** platform sustainability and liquidity protection
-- **Protects** genuine gig workers from being penalized
-- **Builds trust** in the parametric insurance ecosystem through multi-signal behavioral intelligence
 
 ---
 
