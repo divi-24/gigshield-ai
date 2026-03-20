@@ -25,7 +25,7 @@ GigShield AI is an insurance platform that:
 | **Premium** | ₹71/week (dynamic) | Varies by city risk score |
 | **Payout** | Instant (< 2 seconds) | ML calculates income loss automatically |
 | **Fraud** | Isolation Forest detects anomalies | 95%+ instant approval rate |
-| **Innovation** | 6 advanced features | SHAP, Notifications, Pricing, Tiers, Satellite, Chatbot |
+| **Innovation** | 6 advanced features | SHAP, Notifications, Pricing, Tiers, Heatmap, Chatbot |
 | **Cost** | ₹0 (all free APIs + hosting) | Vercel, Render, Supabase, HuggingFace |
 | **Timeline** | 6 weeks (MVP → Enhanced → Advanced) | Phase 1, 2, 3 phased rollout |
 
@@ -54,7 +54,7 @@ GigShield AI is an insurance platform that:
 
 ## 👥 Persona-Based Scenarios
 
-### Persona 1: Raj Kumar (Delhi Delivery Driver)
+### Persona 1: Raj Kumar (Mumbai Delivery Driver)
 
 **Profile:**
 - Works for Zepto
@@ -613,7 +613,6 @@ Powai             🟢 Normal conditions
 ```
 Worker: "Why did I get ₹750 payout?"
 Bot: "Heavy rainfall detected (72mm > 60mm threshold).
-     Satellite confirmed flooding.
      Estimated income loss: ₹750.
      [View detailed breakdown]"
 
@@ -657,7 +656,6 @@ PHASE 2 (Weeks 3-4): Enhanced
 
 PHASE 3 (Weeks 5-6): Advanced
 ├─ ✅ Dynamic Premium Pricing
-├─ ✅ Satellite Flood Detection
 ├─ ✅ AI Chatbot
 ├─ Risk heatmap
 └─ Admin simulation engine
@@ -678,7 +676,7 @@ RESULT: Production-grade insurance platform
 | **📢 Notifications** | Push alerts | Scheduler | Forecast model | OpenWeather 5-day |
 | **💹 Dynamic Pricing** | Price display | Hourly updater | Risk scoring | Forecast APIs |
 | **⭐ Reputation Tiers** | Tier badge | Tier calculator | Tier ML model | — |
-| **🛰️ Satellite Detection** | Image viewer | Earth Engine API | Water detection | NASA FIRMS, GEE |
+| **🛰️ Disaster Prediction Heatmap** | Risk Map | HeatMap API | Risk detection | Google Maps, GEE |
 | **💬 AI Chatbot** | Chat UI | Chatbot service | HuggingFace LLM | — |
 
 ---
@@ -719,7 +717,7 @@ RESULT: Production-grade insurance platform
 | **AQICN** | Air quality index | 500 free |
 | **News API** | Curfews, strikes | 100 free |
 | **Google Maps** | Traffic congestion | 25K free |
-| **NASA FIRMS** | Satellite hotspots | Unlimited |
+| **HeatMap API** | Map hotspots | Unlimited |
 
 ### Hosting
 
@@ -801,8 +799,6 @@ Week 4:
 Week 5:
 ├─ 💹 Dynamic Premium Pricing (Feature 3)
 │  └─ Hourly premium updates based on forecast
-├─ 🛰️ Satellite Flood Detection (Feature 5)
-│  └─ NASA FIRMS + Google Earth Engine integration
 └─ 💬 AI Chatbot (Feature 6)
    └─ LLM-powered worker support
 
@@ -814,7 +810,6 @@ Week 6:
 
 **Deliverables:**
 - ✅ Premium updates hourly (₹71 → ₹85 → ₹72 as forecast changes)
-- ✅ Satellite verifies floods before payout
 - ✅ Chatbot answers: "Why payout?", "When rain?", "How calculate?"
 - ✅ Heatmap shows flood zones + high-risk areas
 - ✅ Admin can simulate rainstorm and see affected workers
@@ -966,7 +961,7 @@ Parametric insurance + real-time APIs + ML = **instant automatic payouts**.
 | **📢 Predictive Notifications** | Alert workers 6-12 hours before rain | Proactive not reactive |
 | **💹 Dynamic Pricing** | Hourly premium updates (₹71 → ₹85 → ₹72) | Real business logic |
 | **⭐ Reputation Tiers** | VERIFIED/STANDARD/REVIEW based on history | Fraud prevention at scale |
-| **🛰️ Satellite Flood Detection** | NASA FIRMS verifies floods | Space tech + accuracy |
+| **🛰️ Disaster Prediction Heatmap** | HeatMap verifies risk  | Space tech + accuracy |
 | **💬 AI Chatbot** | LLM answers worker questions 24/7 | Full AI integration |
 
 ---
